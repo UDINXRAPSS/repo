@@ -422,6 +422,13 @@
 
     .file-btn { padding: 9px 10px; font-size: 12px; }
 
+    .file-btn-sub {
+        white-space: normal;
+        overflow: visible;
+        text-overflow: unset;
+        line-height: 1.4;
+    }
+
     /* Tab switcher */
     .tab-switcher { padding: 4px; gap: 3px; }
     .tab-btn { padding: 9px 6px; font-size: 12px; }
