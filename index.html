@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hallo everyone — Katalog Praktikum P2-P21</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/workspace.css">
+    <link rel="stylesheet" href="css/music.css">
+</head>
+<body>
+
+<!-- Koi & Sakura Canvas -->
+<canvas id="koi-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:2;"></canvas>
+
+<!-- Japanese Deco -->
+<div id="jp-deco" style="position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;">
+    <div style="position:absolute;right:3%;top:12%;font-size:12px;color:rgba(255,45,120,0.15);writing-mode:vertical-rl;letter-spacing:8px;font-family:serif;animation:jpFloat 7s ease-in-out infinite;">桜・花・美・夢・愛・紅・波・心</div>
+    <div style="position:absolute;left:2%;top:25%;font-size:11px;color:rgba(255,45,120,0.10);writing-mode:vertical-rl;letter-spacing:6px;font-family:serif;animation:jpFloat 9s ease-in-out infinite 3s;">春・水・風・光・星・月・雪・雨</div>
+    <svg style="position:absolute;right:0;top:0;opacity:0.055;width:160px;height:180px;" viewBox="0 0 180 200" fill="none">
+        <path d="M5 42 Q90 18 175 42" stroke="#ff2d78" stroke-width="8" fill="none"/>
+        <rect x="20" y="42" width="140" height="10" rx="3" fill="#ff2d78"/>
+        <rect x="30" y="57" width="120" height="7" rx="2" fill="#ff2d78"/>
+        <rect x="40" y="67" width="12" height="133" rx="4" fill="#ff2d78"/>
+        <rect x="128" y="67" width="12" height="133" rx="4" fill="#ff2d78"/>
+    </svg>
+    <svg style="position:absolute;bottom:0;left:0;width:100%;opacity:0.04;" viewBox="0 0 1440 80" preserveAspectRatio="none">
+        <path d="M0,40 C180,70 360,10 540,40 C720,70 900,10 1080,40 C1260,70 1380,20 1440,40 L1440,80 L0,80 Z" fill="#ff2d78"/>
+    </svg>
+</div>
+
+<!-- Particles -->
+<div id="particles"></div>
+
+
+<!-- ===== LOGIN OVERLAY ===== -->
+<div id="login-overlay">
+        <!-- Pixel Art 8-bit Background -->
+    <div id="pixel-login-bg">
+        <canvas id="pixel-login-canvas"></canvas>
+        <!-- Moon pixel art SVG -->
+        <svg id="px-moon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="2" width="8" height="2" fill="#fffde0"/>
+          <rect x="2" y="4" width="2" height="8" fill="#fffde0"/>
+          <rect x="12" y="4" width="2" height="8" fill="#fffde0"/>
+          <rect x="4" y="12" width="8" height="2" fill="#fffde0"/>
+          <rect x="4" y="4" width="8" height="8" fill="#fff7a0"/>
+          <rect x="5" y="5" width="2" height="2" fill="#fff"/>
+          <rect x="9" y="7" width="2" height="2" fill="#ffe080"/>
+        </svg>
+        <!-- Pixel clouds -->
+        <svg class="px-cloud" style="top:15%;width:80px;animation-duration:28s;animation-delay:0s;" viewBox="0 0 32 12">
+          <rect x="4" y="8" width="24" height="4" fill="#c8d8ff"/>
+          <rect x="8" y="4" width="16" height="4" fill="#c8d8ff"/>
+          <rect x="12" y="0" width="8" height="4" fill="#c8d8ff"/>
+        </svg>
+        <svg class="px-cloud" style="top:22%;width:60px;animation-duration:22s;animation-delay:-10s;" viewBox="0 0 32 12">
+          <rect x="4" y="8" width="24" height="4" fill="#b0c4ee"/>
+          <rect x="8" y="4" width="16" height="4" fill="#b0c4ee"/>
+          <rect x="12" y="0" width="8" height="4" fill="#b0c4ee"/>
+        </svg>
+        <!-- Fireflies container -->
+        <div id="px-fireflies"></div>
+        <!-- Lanterns container -->
+        <div id="px-lanterns"></div>
+        <!-- Stars container -->
+        <div id="px-stars"></div>
+    </div>
+    <div class="login-scene">
+        <div class="login-logo">
+            <div class="login-logo-icon">🌸</div>
+            <div class="login-logo-title">Halaman Login</div>
+            <div class="login-logo-sub">Masuk untuk mengakses beranda</div>
+        </div>
+
+        <div class="login-card">
+            <div class="login-tabs">
+                <button class="login-tab active" id="tab-btn-login" onclick="switchLoginTab('login')"> Masuk</button>
+                <button class="login-tab inactive" id="tab-btn-register" onclick="switchLoginTab('register')"> Daftar</button>
+            </div>
+
+            <!-- PANEL: LOGIN -->
+            <div class="login-panel active" id="panel-login">
+                <div class="login-msg" id="login-msg"></div>
+                <div class="input-group">
+                    <label class="input-label">Username</label>
+                    <input class="input-field" type="text" id="login-user" placeholder="Masukkan username" autocomplete="username">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Password</label>
+                    <div class="input-wrap">
+                        <input class="input-field" type="password" id="login-pass" placeholder="Masukkan password" autocomplete="current-password" style="padding-right:42px;">
+                        <button class="toggle-pw" onclick="togglePw('login-pass',this)" type="button">👁</button>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="doLogin()">Masuk →</button>
+                <button class="btn-secondary" onclick="switchLoginTab('register')">Belum punya akun? Daftar</button>
+            </div>
+
+            <!-- PANEL: REGISTER -->
+            <div class="login-panel" id="panel-register">
+                <div class="login-msg" id="reg-msg"></div>
+                <div class="input-group">
+                    <label class="input-label">Username</label>
+                    <input class="input-field" type="text" id="reg-user" placeholder="Buat username unik" autocomplete="username">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Password</label>
+                    <div class="input-wrap">
+                        <input class="input-field" type="password" id="reg-pass" placeholder="Min. 6 karakter" autocomplete="new-password" style="padding-right:42px;">
+                        <button class="toggle-pw" onclick="togglePw('reg-pass',this)" type="button">👁</button>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Konfirmasi Password</label>
+                    <div class="input-wrap">
+                        <input class="input-field" type="password" id="reg-pass2" placeholder="Ulangi password" style="padding-right:42px;">
+                        <button class="toggle-pw" onclick="togglePw('reg-pass2',this)" type="button">👁</button>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="doRegister()">Buat Akun </button>
+                <button class="btn-secondary" onclick="switchLoginTab('login')">Sudah punya akun? Masuk</button>
+            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<header>
+    <div class="header-inner">
+        <div class="logo">
+            <div class="logo-icon">🌸</div>
+            <div>
+                <div class="logo-text">Hello everyone</div>
+            </div>
+            <span class="logo-badge">P2–P21</span>
+        </div>
+        <nav>
+            <span id="logged-user"></span><button onclick="switchTab('beranda')" id="btn-beranda" class="nav-btn active">Beranda</button>
+            <button onclick="switchTab('workspace')" id="btn-workspace" class="nav-btn inactive">Source Code</button><button id="logout-btn" onclick="doLogout()">Keluar 🚪</button>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- BERANDA -->
+    <section id="tab-beranda">
+        <div class="hero-container">
+            <div class="hero-floats">
+                <div class="float-chip" style="top:15%;left:5%;animation-duration:4.2s;animation-delay:0s">&lt;script&gt;</div>
+                <div class="float-chip" style="top:25%;right:8%;animation-duration:3.8s;animation-delay:1s">function(){}</div>
+                <div class="float-chip" style="top:60%;left:3%;animation-duration:5s;animation-delay:0.5s">for(i=0;i&lt;n;i++)</div>
+                <div class="float-chip" style="top:70%;right:6%;animation-duration:4.5s;animation-delay:2s">$_POST['data']</div>
+                <div class="float-chip" style="top:45%;left:1%;animation-duration:3.5s;animation-delay:1.5s">echo "Hello";</div>
+                <div class="float-chip" style="bottom:20%;right:4%;animation-duration:4s;animation-delay:0.8s">doGet(req,res)</div>
+            </div>
+            <div class="hero-tag">Rangkuman semua kode</div>
+            <h1 class="hero-title">
+                <span class="hero-title-line1">Dari pertemuan 2/21</span>
+                <span class="hero-title-line2">Java web programing</span>
+            </h1>
+            <p class="hero-desc">
+                 lengkap source code dari Pertemuan 2 sampai 21. HTML, PHP, JavaScript, Java Web — By MUHAMAD SALISUDIN
+            </p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-num">2/21</span>
+                    <span class="stat-label">Pertemuan</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-num">60+</span>
+                    <span class="stat-label">File Kode</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-num">100%</span>
+                    <span class="stat-label">Lengkap berserta penjelasannya</span>
+                </div>
+            </div>
+            <button onclick="switchTab('workspace')" class="hero-cta">
+                Liat Source Code
+                <span class="hero-cta-arrow">→</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- WORKSPACE -->
+    <section id="tab-workspace" style="display:none;">
+        <div class="workspace-header">
+            <span class="workspace-header-tag">Workspace</span>
+            <div class="workspace-header-line"></div>
+        </div>
+
+        <div class="workspace-grid">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-header-dot"></div>
+                        <span class="panel-title">Pilih Pertemuan</span>
+                    </div>
+                    <div class="select-wrap">
+                        <select id="select-pertemuan" onchange="loadDaftarFile()">
+                            <option value="pertemuan2">P2 — HTML &amp; Tabel Dasar</option>
+                            <option value="pertemuan3">P3 — Dasar Variabel PHP</option>
+                            <option value="pertemuan4">P4 — Macam-macam Operator PHP</option>
+                            <option value="pertemuan5">P5 — Form Handling GET &amp; POST</option>
+                            <option value="pertemuan6">P6 — Logic Percabangan JS</option>
+                            <option value="pertemuan7">P7 — Looping &amp; Perulangan PHP</option>
+                            <option value="pertemuan8">P8 — Pengenalan Dasar JavaScript</option>
+                            <option value="pertemuan11">P11 — JS Functions &amp; Placement</option>
+                            <option value="pertemuan12">P12 — JS Built-in Objects</option>
+                            <option value="pertemuan13">P13 — BOM Objects</option>
+                            <option value="pertemuan14">P14 — DOM Form Elements</option>
+                            <option value="pertemuan15">P15 — JS Case Studies</option>
+                            <option value="pertemuan16">P16 — Advanced BOM &amp; DOM</option>
+                            <option value="pertemuan17">P17 — Form Validation &amp; Image</option>
+                            <option value="pertemuan18">P18 — JS Event Handling</option>
+                            <option value="pertemuan19">P19 — Window Frameset &amp; Marquee</option>
+                            <option value="pertemuan20">P20 — Java Web &amp; MVC</option>
+                            <option value="pertemuan21">P21 — Core Java Servlet API</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="panel" style="flex:1;">
+                    <div class="panel-header">
+                        <div class="panel-header-dot"></div>
+                        <span class="panel-title">Daftar Berkas</span>
+                    </div>
+                    <div class="file-list-wrap" id="container-file"></div>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="content-area">
+                <div class="tab-switcher">
+                    <button onclick="switchSubTab('sub-code')" id="btn-sub-code" class="tab-btn active">💻 Source Code </button>
+                    <button onclick="switchSubTab('sub-explain')" id="btn-sub-explain" class="tab-btn inactive">📝 Analisis Fungsi &amp; Logika</button>
+                </div>
+
+                <!-- Code panel -->
+                <div id="panel-sub-code">
+                    <div class="code-panel">
+                        <div class="code-panel-header">
+                            <div class="code-panel-dots">
+                                <div class="dot dot-r"></div>
+                                <div class="dot dot-y"></div>
+                                <div class="dot dot-g"></div>
+                            </div>
+                            <span class="code-filename" id="display-title-code">Pilih file...</span>
+                            <button class="copy-btn" onclick="copyCode()">Copy</button>
+                        </div>
+                        <div class="code-block-wrap">
+                            <pre id="code-block">// Kode program utuh akan dimuat di sini</pre>
+                        </div>
+                    </div>
+
+                    <div class="output-panel">
+                        <div class="output-header">
+                            <div class="output-live-dot"></div>
+                            <span class="output-label">Live Simulator Output</span>
+                        </div>
+                        <div class="output-body">
+                            <div id="live-output-content">Hasil eksekusi program akan muncul di sini.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Explain panel -->
+                <div id="panel-sub-explain" style="display:none;">
+                    <div class="explain-panel">
+                        <div class="explain-header">
+                            <div class="explain-title" id="display-title-explain">Rincian Komponen Kode</div>
+                        </div>
+                        <div class="explain-body">
+                            <div id="explanation-content"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+
+
+
+    
+
+
+
+
+
+
+
+<!-- ===== FLOATING MUSIC PLAYER ===== -->
+<div id="music-player">
+    <!-- Panel -->
+    <div id="music-panel">
+        <div class="music-panel-title">🎵 Music Player</div>
+
+        <!-- Now playing -->
+        <div id="music-now-playing">
+            <div class="music-vinyl" id="music-vinyl"></div>
+            <div class="music-info">
+                <div class="music-track-name idle" id="music-track-name">Belum ada musik</div>
+                <div class="music-track-status paused" id="music-track-status">— Pilih lagu dulu</div>
+            </div>
+        </div>
+
+        <!-- Progress -->
+        <div id="music-progress-wrap">
+            <span class="music-time" id="music-time-cur">0:00</span>
+            <div id="music-progress-bar" onclick="musicSeek(event)">
+                <div id="music-progress-fill"></div>
+            </div>
+            <span class="music-time" id="music-time-dur">0:00</span>
+        </div>
+
+        <!-- Controls -->
+        <div class="music-controls">
+            <button class="music-ctrl-btn" onclick="musicPrev()" title="Sebelumnya">⏮</button>
+            <button class="music-ctrl-btn" onclick="musicToggleShuffle()" title="Acak" id="music-shuffle-btn">🔀</button>
+            <button class="music-ctrl-btn play-pause" onclick="musicTogglePlay()" id="music-play-btn">▶</button>
+            <button class="music-ctrl-btn" onclick="musicToggleRepeat()" title="Ulangi" id="music-repeat-btn">🔁</button>
+            <button class="music-ctrl-btn" onclick="musicNext()" title="Selanjutnya">⏭</button>
+        </div>
+
+        <!-- Volume -->
+        <div class="music-volume-row">
+            <span class="music-volume-icon">🔈</span>
+            <input type="range" id="music-volume" min="0" max="1" step="0.01" value="0.7" oninput="musicSetVolume(this.value)">
+            <span class="music-volume-icon">🔊</span>
+        </div>
+
+        <!-- Playlist -->
+        <div>
+            <div class="music-playlist-label">Playlist</div>
+            <div id="music-playlist">
+                <div class="music-empty" id="music-empty-msg">Upload lagu .mp3 dulu ya 🎵</div>
+            </div>
+        </div>
+
+        <!-- Upload -->
+        <label class="music-upload-btn">
+            ＋ Upload Musik (.mp3)
+            <input type="file" accept=".mp3,audio/*" multiple style="display:none;" onchange="musicUpload(this)">
+        </label>
+    </div>
+
+    <!-- Toggle button -->
+    <button id="music-toggle-btn" onclick="musicTogglePanel()" title="Music Player">
+        <span class="music-note">🎵</span>
+        <div class="music-eq">
+            <span></span><span></span><span></span><span></span>
+        </div>
+    </button>
+</div>
+
+<!-- Hidden audio element -->
+<audio id="music-audio" preload="auto"></audio>
+
+
+
+
+    <!-- JavaScript -->
+    <script src="js/data.js"></script>
+    <script src="js/workspace.js"></script>
+    <script src="js/login.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/music.js"></script>
+</body>
+</html>
